@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мои фильмы{% endblock %}</title>
+</head>
+
+<body>
+    <h1>Мои фильмы</h1>
+    <a href="{{ url_for('index') }}">Главная</a>
+    <a href="{{ url_for('add_movie') }}">Добавить фильм</a>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

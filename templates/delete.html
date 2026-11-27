@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Удалить фильм{% endblock %}
+
+{% block content %}
+<h2>Удалить фильм?</h2>
+<p>Фильм «{{ movie.title }}» и его отзыв будут удалены.</p>
+<form method="post" action="{{ url_for('delete_movie', movie_id=movie.id) }}">
+    <button type="submit">Подтвердить удаление</button>
+    <a href="{{ url_for('detail', movie_id=movie.id) }}">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать фильм{% endblock %}
+
+{% block content %}
+<h2>Редактировать фильм</h2>
+<form method="post" action="{{ url_for('edit_movie', movie_id=movie_id) }}">
+    {% include "movie_fields.html" %}
+    <button type="submit">Сохранить</button>
+</form>
+<a href="{{ url_for('detail', movie_id=movie_id) }}">Отмена</a>
+{% endblock %}

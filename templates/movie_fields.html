@@ -1,0 +1,35 @@
+{% if errors %}
+    <ul>
+        {% for error in errors %}
+            <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<p>
+    <label>Название фильма:
+        <input type="text" name="title" value="{{ values.title|default('') }}">
+    </label>
+</p>
+<p>
+    <label>Статус:
+        <select name="status">
+            <option value="">Выберите статус</option>
+            {% for code, label in statuses.items() %}
+                <option value="{{ code }}"{% if values.status == code %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+</p>
+<p>Для статуса «Просмотрено» нужны отзыв и оценка от 1 до 10.</p>
+<p>
+    <label>Отзыв:
+        <textarea name="review" rows="5">
+{{ values.review|default('') }}</textarea>
+    </label>
+</p>
+<p>
+    <label>Оценка:
+        <input type="text" name="rating" value="{{ values.rating|default('') }}">
+    </label>
+</p>

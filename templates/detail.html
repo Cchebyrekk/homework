@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ movie.title }}
+{% endblock %}
+
+{% block content %}
+
+<h2>{{ movie.title }}</h2>
+<p>Статус: {{ statuses[movie.status] }}</p>
+{% if movie.review %}<p>Отзыв: {{ movie.review }}</p>{% endif %}
+{% if movie.rating %}<p>Оценка: {{ movie.rating }}</p>{% endif %}
+<p>
+    Дата создания:
+    {% if created_at %}
+        <time datetime="{{ created_at.isoformat() }}">{{ created_at.strftime('%d.%m.%Y') }}</time>
+    {% else %}
+        Неизвестна
+    {% endif %}
+</p>
+<form method="get" action="{{ url_for('edit_movie', movie_id=movie.id) }}">
+    <button type="submit">Редактировать</button>
+</form>
+<a href="{{ url_for('delete_movie', movie_id=movie.id) }}">Удалить</a>
+<a href="{{ url_for('index') }}">Назад</a>
+
+{% endblock %}
