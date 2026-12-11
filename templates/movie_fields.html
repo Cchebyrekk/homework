@@ -1,3 +1,4 @@
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 {% if errors %}
     <ul>
         {% for error in errors %}
@@ -11,6 +12,12 @@
         <input type="text" name="title" value="{{ values.title|default('') }}">
     </label>
 </p>
+<p><label>Режиссёр:
+    <input name="director_name" maxlength="120" value="{{ values.director_name|default('', true) }}">
+</label></p>
+<p><label>Постер (JPEG, PNG, WebP):
+    <input type="file" name="poster" accept="image/jpeg,image/png,image/webp">
+</label></p>
 <p>
     <label>Статус:
         <select name="status">

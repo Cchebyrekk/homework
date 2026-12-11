@@ -6,3 +6,6 @@ __pycache__/
 *.db-shm
 *.db-wal
 *.zip
+instance/
+.pytest_cache/
+/movies.db

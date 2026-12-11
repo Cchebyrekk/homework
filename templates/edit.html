@@ -4,7 +4,7 @@
 
 {% block content %}
 <h2>Редактировать фильм</h2>
-<form method="post" action="{{ url_for('edit_movie', movie_id=movie_id) }}">
+<form method="post" enctype="multipart/form-data" action="{{ url_for('edit_movie', movie_id=movie_id) }}">
     {% include "movie_fields.html" %}
     <button type="submit">Сохранить</button>
 </form>

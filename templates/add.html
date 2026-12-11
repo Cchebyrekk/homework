@@ -7,7 +7,7 @@
 {% block content %}
 
 <h2>Добавить фильм</h2>
-<form method="post" action="{{ url_for('add_movie') }}">
+<form method="post" enctype="multipart/form-data" action="{{ url_for('add_movie') }}">
     {% include "movie_fields.html" %}
     <button type="submit">Сохранить</button>
 </form>
