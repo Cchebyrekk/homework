@@ -7,6 +7,7 @@
 {% block content %}
 
 <h2>{{ movie.title }}</h2>
+<p>Режиссёр: {{ movie.director_name or 'Не указан' }}</p>
 <p>Статус: {{ statuses[movie.status] }}</p>
 {% if movie.review %}<p>Отзыв: {{ movie.review }}</p>{% endif %}
 {% if movie.rating %}<p>Оценка: {{ movie.rating }}</p>{% endif %}
@@ -18,10 +19,12 @@
         Неизвестна
     {% endif %}
 </p>
+{% if movie.user_id == session.get('user_id') %}
 <form method="get" action="{{ url_for('edit_movie', movie_id=movie.id) }}">
     <button type="submit">Редактировать</button>
 </form>
 <a href="{{ url_for('delete_movie', movie_id=movie.id) }}">Удалить</a>
+{% endif %}
 <a href="{{ url_for('index') }}">Назад</a>
 
 {% endblock %}

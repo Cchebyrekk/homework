@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Мои фильмы{% endblock %}
 {% block content %}
-
 <form method="get" action="{{ url_for('index') }}">
-    <label>Фильтр по статусу:
+    <label>Поиск по названию и отзыву: <input type="search" name="q" value="{{ search }}" maxlength="200"></label>
+    <label>Статус:
         <select name="status">
             <option value="">Все фильмы</option>
             {% for code, label in statuses.items() %}
@@ -11,23 +11,41 @@
             {% endfor %}
         </select>
     </label>
+    <label>Режиссёр:
+        <select name="director">
+            <option value="">Все режиссёры</option>
+            {% for director in directors %}
+                <option value="{{ director.id }}"{% if selected_director == director.id|string %} selected{% endif %}>{{ director.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Сортировка:
+        <select name="sort">
+            {% for key, option in sort_options.items() %}
+                <option value="{{ key }}"{% if selected_sort == key %} selected{% endif %}>{{ option[0] }}</option>
+            {% endfor %}
+        </select>
+    </label>
     <button type="submit">Показать</button>
+    <a href="{{ url_for('index') }}">Сбросить</a>
 </form>
-
-{% if movies %}
-    {% for movie in movies %}
+{% for movie in movies %}
+    <article style="display: flex; align-items: flex-start; gap: 1rem; margin-block: 1rem;">
+        {% if movie.has_poster %}
+            <a href="{{ url_for('detail', movie_id=movie.id) }}">
+                <img src="{{ url_for('movie_poster', movie_id=movie.id) }}" alt="Постер фильма «{{ movie.title }}»"
+                     width="100" height="150" style="object-fit: contain;" loading="lazy">
+            </a>
+        {% endif %}
         <div>
             <h3><a href="{{ url_for('detail', movie_id=movie.id) }}">{{ movie.title }}</a></h3>
             <p>Статус: {{ statuses[movie.status] }}</p>
-            {% if movie.rating is not none %}
-                <p>Оценка: {{ movie.rating }}</p>
-            {% else %}
-                <p>Без оценки</p>
-            {% endif %}
+            {% if movie.rating is not none %}<p>Оценка: {{ movie.rating }}</p>
+            {% else %}<p>Без оценки</p>{% endif %}
         </div>
-    {% endfor %}
+    </article>
 {% else %}
-    <p>Фильмов не найдено.</p>
-
-{% endif %}
+    {% if search or selected_status or selected_director %}<p>Фильмов не найдено.</p>
+    {% else %}<p>В вашем списке пока нет фильмов.</p>{% endif %}
+{% endfor %}
 {% endblock %}

@@ -1,15 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}Мои фильмы{% endblock %}</title>
 </head>
-
 <body>
     <h1>Мои фильмы</h1>
-    <a href="{{ url_for('index') }}">Главная</a>
-    <a href="{{ url_for('add_movie') }}">Добавить фильм</a>
+    <nav>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('add_movie') }}">Добавить фильм</a>
+            <p>Пользователь: {{ session.username }}</p>
+            <form method="post" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Выйти</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('login') }}">Войти</a>
+            <a href="{{ url_for('register') }}">Регистрация</a>
+        {% endif %}
+    </nav>
     <hr>
     {% block content %}{% endblock %}
 </body>
