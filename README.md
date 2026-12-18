@@ -19,9 +19,11 @@ python app.py
 ## Тесты
 
 ```powershell
-python -m pip install -r requirements.txt pytest
+python -m pip install -r requirements.txt
 python -m pytest -v
 ```
+
+Юнит-тесты вызывают `validate_movie()` напрямую и проверяют правила формы и граничные значения. Тесты маршрутов отправляют запросы через клиент Flask. Общие фикстуры находятся в `tests/conftest.py`.
 
 Тесты проверяют регистрацию, вход и выход, сессии, операции с фильмами,
 права доступа, поиск с фильтрами и сортировкой, CSRF, загрузку и замену
